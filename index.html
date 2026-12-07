@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="World Explorer — дэлхий, улс орон, тивүүдийг судлах танин мэдэхүйн сайт.">
+<title>World Explorer — Дэлхийг нээ</title>
+<style>
+:root{--navy:#071a2e;--navy2:#0d2945;--blue:#1769aa;--cyan:#54d6d0;--gold:#ffd166;--ink:#10243a;--muted:#60758b;--paper:#f4f8fc;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--paper);color:var(--ink)}
+a{color:inherit;text-decoration:none}button,input{font:inherit}
+.topbar{background:#061526;color:#d7e6f4;padding:9px 5%;display:flex;justify-content:space-between;font-size:12px;letter-spacing:.04em}
+header{position:sticky;top:0;z-index:20;background:rgba(7,26,46,.96);backdrop-filter:blur(12px);color:white;border-bottom:1px solid #ffffff18}
+.nav{max-width:1180px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.06em}.logo-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),#2e80cb);display:grid;place-items:center;font-size:21px}
+.navlinks{display:flex;gap:25px;align-items:center;font-size:14px;color:#d5e2ee}.navlinks a:hover{color:var(--cyan)}
+.nav-cta{background:var(--gold);color:#10243a;padding:10px 16px;border-radius:999px;font-weight:800}
+.menu{display:none;background:none;border:1px solid #ffffff55;color:white;border-radius:9px;padding:8px 11px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 78% 40%,#1b6790 0,#0d3457 30%,#071a2e 72%);color:white}
+.hero:before{content:"";position:absolute;width:520px;height:520px;border:1px solid #6de4df22;border-radius:50%;right:-120px;top:-170px;box-shadow:0 0 0 45px #6de4df0b,0 0 0 95px #6de4df08}
+.hero-inner{max-width:1180px;margin:auto;padding:88px 24px 96px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:35px;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 5px #54d6d022}
+h1{font-size:clamp(42px,6vw,72px);line-height:1.03;letter-spacing:-.045em;margin:20px 0}
+h1 span{color:var(--cyan)}.hero-copy{max-width:540px;color:#c4d5e4;line-height:1.8;font-size:17px}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 20px;border-radius:12px;font-weight:800;transition:.2s;border:1px solid transparent;cursor:pointer}
+.btn:hover{transform:translateY(-3px)}.btn-primary{background:var(--gold);color:#142a40}.btn-ghost{border-color:#ffffff55;color:white;background:#ffffff0a}
+.hero-art{min-height:350px;display:grid;place-items:center;position:relative}
+.globe{width:min(340px,75vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#8de9df 0,#2e9baf 18%,#14618a 48%,#092c50 76%);box-shadow:inset -28px -25px 50px #031629aa,0 0 75px #54d6d044;position:relative;overflow:hidden;border:1px solid #8de9df55;animation:float 7s ease-in-out infinite}
+.globe:before{content:"";position:absolute;inset:0;background-image:radial-gradient(ellipse at 32% 34%,#b3e7a8 0 8%,transparent 8.5%),radial-gradient(ellipse at 57% 46%,#a6d99a 0 13%,transparent 13.5%),radial-gradient(ellipse at 72% 70%,#9acb91 0 8%,transparent 8.5%),radial-gradient(ellipse at 28% 72%,#9acb91 0 6%,transparent 6.5%);filter:blur(1px);opacity:.8}
+.globe:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(110deg,transparent 35%,#06182a99 100%)}
+.orbit{position:absolute;width:420px;height:150px;border:1px solid #54d6d077;border-radius:50%;transform:rotate(-25deg)}
+.orbit:after{content:"✦";position:absolute;right:10%;top:4%;color:var(--gold);font-size:22px}
+.float-tag{position:absolute;background:#ffffff12;border:1px solid #ffffff30;backdrop-filter:blur(10px);padding:12px 15px;border-radius:14px;font-size:12px;color:#e8f5ff;box-shadow:0 10px 30px #0002}
+.tag-one{top:18%;left:0}.tag-two{bottom:13%;right:0}
+@keyframes float{50%{transform:translateY(-12px) rotate(3deg)}}
+.stats{max-width:1000px;margin:-34px auto 0;position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);background:white;border-radius:18px;box-shadow:0 16px 50px #183a5b14;padding:24px}
+.stat{text-align:center;border-right:1px solid #e6edf4}.stat:last-child{border:0}.stat strong{display:block;font-size:27px;color:#135b8f}.stat span{font-size:12px;color:var(--muted)}
+.section{max-width:1180px;margin:auto;padding:82px 24px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+.kicker{color:#168b9a;font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.035em;margin:9px 0 0;color:#102b46}
+.sub{color:var(--muted);line-height:1.7;max-width:590px;margin:10px 0 0}
+.searchbox{display:flex;align-items:center;gap:10px;background:white;border:1px solid #dce7f0;border-radius:14px;padding:7px 9px 7px 15px;max-width:340px;width:100%;box-shadow:0 5px 18px #173b5b08}
+.searchbox input{border:0;outline:0;min-width:0;width:100%;padding:8px;color:var(--ink)}.searchbox button{border:0;border-radius:10px;background:#0d5f91;color:white;padding:10px 13px;cursor:pointer}
+.continents{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.continent{position:relative;min-height:220px;border-radius:18px;overflow:hidden;padding:23px;color:white;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(0deg,#06182be8,transparent 75%),var(--bg);transition:.25s}
+.continent:hover{transform:translateY(-5px);box-shadow:0 18px 35px #0a2b4828}
+.continent .emoji{position:absolute;right:20px;top:18px;font-size:45px;filter:drop-shadow(0 5px 10px #0004)}
+.continent small{color:#b9e9eb;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.continent h3{font-size:25px;margin:7px 0}.continent p{font-size:13px;color:#d7e4ef;margin:0;max-width:260px;line-height:1.6}
+.asia{--bg:linear-gradient(135deg,#257a83,#123e68)}.europe{--bg:linear-gradient(135deg,#6271a6,#263b68)}.africa{--bg:linear-gradient(135deg,#ba824c,#623c2b)}.america{--bg:linear-gradient(135deg,#43866a,#164a4b)}.oceania{--bg:linear-gradient(135deg,#2e8eaa,#17486c)}.antarctica{--bg:linear-gradient(135deg,#8eb9d0,#416b8d)}
+.countries{background:#eaf2f8}
+.country-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.country{background:white;border:1px solid #e0eaf2;border-radius:16px;padding:19px;display:flex;gap:14px;align-items:center;transition:.2s}
+.country:hover{transform:translateY(-3px);box-shadow:0 12px 28px #183a5b12}
+.flag{font-size:34px;width:48px;height:48px;border-radius:12px;background:#f0f5f9;display:grid;place-items:center}
+.country h3{font-size:16px;margin:0 0 4px}.country p{font-size:12px;color:var(--muted);margin:0}
+.fact-wrap{background:var(--navy);color:white}
+.fact-wrap .section{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px;align-items:center}
+.fact-wrap h2{color:white}.fact-wrap .sub{color:#b7cadd}
+.fact-card{background:linear-gradient(135deg,#174c72,#0e2b49);border:1px solid #ffffff20;border-radius:22px;padding:30px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between}
+.fact-card .big{font-size:38px}.fact-card p{font-size:18px;line-height:1.6;color:#e0edf7;margin:16px 0}
+.fact-card button{align-self:flex-start;border:1px solid #ffffff50;background:#ffffff12;color:white;border-radius:10px;padding:10px 14px;cursor:pointer}
+footer{background:#04111f;color:#a9bbcc;padding:35px 24px;text-align:center;font-size:13px}footer strong{color:white}
+.empty{grid-column:1/-1;text-align:center;padding:25px;color:var(--muted)}
+@media(max-width:800px){.hero-inner{grid-template-columns:1fr;text-align:center;padding-top:65px}.hero-copy{margin:auto}.hero-actions{justify-content:center}.hero-art{min-height:300px}.globe{width:260px}.orbit{width:320px}.navlinks{display:none;position:absolute;top:70px;left:0;right:0;background:#071a2e;padding:20px;flex-direction:column}.navlinks.open{display:flex}.menu{display:block}.nav-cta{display:none}.section-head{align-items:stretch;flex-direction:column}.searchbox{max-width:none}.continents,.country-grid{grid-template-columns:repeat(2,1fr)}.fact-wrap .section{grid-template-columns:1fr;gap:25px}}
+@media(max-width:520px){.topbar{justify-content:center}.topbar span:last-child{display:none}.nav{padding:12px 18px}.hero-inner{padding:55px 20px 75px}h1{font-size:43px}.hero-copy{font-size:15px}.stats{margin:-25px 15px 0;padding:17px 8px}.stat strong{font-size:22px}.stat span{font-size:10px}.section{padding:62px 18px}.continents,.country-grid{grid-template-columns:1fr}.continent{min-height:185px}.fact-wrap .section{padding:60px 18px}}
+</style>
+</head>
+<body>
+<div class="topbar"><span>✦ МЭДЛЭГЭЭ ТЭЛ • ДЭЛХИЙГ НЭЭ</span><span>ТАНИН МЭДЭХҮЙН АЯЛАЛ</span></div>
+<header>
+ <nav class="nav">
+  <a class="logo" href="#home"><span class="logo-mark">🌐</span><span>WORLD <span style="color:#54d6d0">EXPLORER</span></span></a>
+  <div class="navlinks" id="navlinks"><a href="#home">Нүүр</a><a href="#continents">Тивүүд</a><a href="#countries">Улс орнууд</a><a href="#facts">Сонирхолтой баримт</a></div>
+  <a class="nav-cta" href="#continents">Аяллаа эхлүүлэх ↗</a>
+  <button class="menu" id="menu" aria-label="Цэс">☰</button>
+ </nav>
+</header>
+<main>
+<section class="hero" id="home"><div class="hero-inner">
+ <div>
+  <div class="eyebrow"><span class="pulse"></span> ДЭЛХИЙГ ӨӨР НҮДЭЭР ХАР</div>
+  <h1>Хязгааргүй<br><span>ертөнцийг</span> нээ.</h1>
+  <p class="hero-copy">Манай гарагийн гайхамшигт тивүүд, улс орнууд, байгаль дэлхийтэй танилц. Мэдлэгээрээ аяллаа эхлүүлээрэй!</p>
+  <div class="hero-actions"><a class="btn btn-primary" href="#continents">Судалж эхлэх <span>→</span></a><a class="btn btn-ghost" href="#facts">Сонирхолтой баримт ✦</a></div>
+ </div>
+ <div class="hero-art"><div class="orbit"></div><div class="globe"></div><div class="float-tag tag-one">🧭 Шинэ зүйл нээ</div><div class="float-tag tag-two">🌏 Нэг дэлхий, олон гайхамшиг</div></div>
+</div></section>
+<div class="stats"><div class="stat"><strong>7</strong><span>Тив</span></div><div class="stat"><strong>5</strong><span>Далай</span></div><div class="stat"><strong>∞</strong><span>Нээх гайхамшиг</span></div></div>
+<section class="section" id="continents">
+ <div class="section-head"><div><div class="kicker">Дэлхийн бүтэц</div><h2>Тивүүдээр аялъя</h2><p class="sub">Тив бүр өөрийн гэсэн байгаль, уур амьсгал, соёл, онцлогтой.</p></div></div>
+ <div class="continents">
+  <article class="continent asia"><span class="emoji">🏯</span><small>01 • Хамгийн том тив</small><h3>Ази</h3><p>Өндөр уулс, өргөн тал, олон янзын соёл.</p></article>
+  <article class="continent europe"><span class="emoji">🏰</span><small>02 • Түүхэн өв</small><h3>Европ</h3><p>Эртний хотууд, урлаг, архитектур.</p></article>
+  <article class="continent africa"><span class="emoji">🦁</span><small>03 • Байгалийн баялаг</small><h3>Африк</h3><p>Саванна, цөл, өвөрмөц амьтдын өлгий.</p></article>
+  <article class="continent america"><span class="emoji">🌲</span><small>04 • Хоёр тив</small><h3>Хойд ба Өмнөд Америк</h3><p>Асар том ой, уулс, гол мөрөн.</p></article>
+  <article class="continent oceania"><span class="emoji">🪸</span><small>05 • Арлын ертөнц</small><h3>Австрали ба Далайн орнууд</h3><p>Өвөрмөц амьтан, шүрэн арлууд.</p></article>
+  <article class="continent antarctica"><span class="emoji">🐧</span><small>06 • Мөсөн тив</small><h3>Антарктид</h3><p>Мөсөн бүрхүүлтэй, маш хүйтэн тив.</p></article>
+ </div>
+</section>
+<section class="countries" id="countries"><div class="section">
+ <div class="section-head"><div><div class="kicker">Дэлхийг таньж мэд</div><h2>Сонирхолтой улсууд</h2><p class="sub">Улсаа хайж, товч танилцуулгатай нь танилцаарай.</p></div>
+ <label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Улс хайх..."><button id="clear" type="button">Цэвэрлэх</button></label></div>
+ <div class="country-grid" id="countryGrid">
+  <article class="country" data-name="Монгол Mongolia"><span class="flag">🇲🇳</span><div><h3>Монгол</h3><p>Ази • Улаанбаатар</p></div></article>
+  <article class="country" data-name="Япон Japan"><span class="flag">🇯🇵</span><div><h3>Япон</h3><p>Ази • Токио</p></div></article>
+  <article class="country" data-name="Бразил Brazil"><span class="flag">🇧🇷</span><div><h3>Бразил</h3><p>Өмнөд Америк • Бразилиа</p></div></article>
+  <article class="country" data-name="Франц France"><span class="flag">🇫🇷</span><div><h3>Франц</h3><p>Европ • Парис</p></div></article>
+  <article class="country" data-name="Египет Egypt"><span class="flag">🇪🇬</span><div><h3>Египет</h3><p>Африк • Каир</p></div></article>
+  <article class="country" data-name="Австрали Australia"><span class="flag">🇦🇺</span><div><h3>Австрали</h3><p>Далайн орнууд • Канберра</p></div></article>
+  <article class="country" data-name="Канад Canada"><span class="flag">🇨🇦</span><div><h3>Канад</h3><p>Хойд Америк • Оттава</p></div></article>
+  <article class="country" data-name="Итали Italy"><span class="flag">🇮🇹</span><div><h3>Итали</h3><p>Европ • Ром</p></div></article>
+  <article class="country" data-name="Өмнөд Солонгос South Korea"><span class="flag">🇰🇷</span><div><h3>Өмнөд Солонгос</h3><p>Ази • Сөүл</p></div></article>
+ </div>
+</div></section>
+<section class="fact-wrap" id="facts"><div class="section">
+ <div><div class="kicker">Тархиа цэнэглэ</div><h2>Өнөөдрийн<br>сонирхолтой баримт</h2><p class="sub">Дэлхий өдөр бүр шинэ зүйлээр гайхшруулдаг. Дараагийн баримтыг үзээрэй!</p></div>
+ <div class="fact-card"><div class="big">💡</div><p id="factText">Дэлхийн хамгийн том далай бол Номхон далай юм. Энэ нь дэлхийн нийт гадаргуугийн маш том хэсгийг эзэлдэг.</p><button id="nextFact">Өөр баримт үзэх ↗</button></div>
+</div></section>
+</main>
+<footer><strong>🌐 WORLD EXPLORER</strong><p>Дэлхийг судал. Мэдлэгээ тэл. Шинэ ертөнцийг нээ.</p><span>© 2026 World Explorer • Сургалтын зориулалттай төсөл</span></footer>
+<script>
+const menu=document.getElementById('menu'),links=document.getElementById('navlinks');
+menu.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+const search=document.getElementById('search'),cards=[...document.querySelectorAll('.country')],grid=document.getElementById('countryGrid');
+function filterCountries(){let q=search.value.trim().toLocaleLowerCase('mn');let shown=0;cards.forEach(card=>{let ok=card.dataset.name.toLocaleLowerCase('mn').includes(q);card.style.display=ok?'flex':'none';if(ok)shown++});let old=grid.querySelector('.empty');if(old)old.remove();if(!shown){let p=document.createElement('p');p.className='empty';p.textContent='Тохирох улс олдсонгүй. Өөр нэрээр хайгаарай.';grid.appendChild(p)}}
+search.addEventListener('input',filterCountries);
+document.getElementById('clear').addEventListener('click',()=>{search.value='';filterCountries();search.focus()});
+const facts=[
+'Дэлхийн хамгийн том далай бол Номхон далай юм.',
+'Эверест бол далайн түвшнээс дээш хэмжсэн дэлхийн хамгийн өндөр уул.',
+'Сахарын цөл бол дэлхийн хамгийн том халуун цөл.',
+'Байгаль нуур бол дэлхийн хамгийн гүн цэнгэг уст нуур.',
+'Австрали улс нэгэн зэрэг улс бөгөөд тивийн нэр юм.',
+'Амазон мөрөн дэлхийн хамгийн их усны урсацтай гол юм.'
+];
+let factIndex=0;document.getElementById('nextFact').addEventListener('click',()=>{factIndex=(factIndex+1)%facts.length;document.getElementById('factText').textContent=facts[factIndex]});
+</script>
+</body>
+</html>
